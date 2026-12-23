@@ -51,6 +51,11 @@ canvas
     {
         margin: 0;
     }
+
+    #info #home-link
+    {
+        margin-bottom: 6px;
+    }
 }
 
 /* phones on their side: keep the text readable where the terrain passes behind it */
