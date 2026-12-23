@@ -24,6 +24,44 @@ body
     border-radius: 5px;
 }
 
+canvas
+{
+    display: block;
+
+    /* let OrbitControls handle drags and pinches instead of the browser */
+    touch-action: none;
+}
+
+/* phones: move the description to the bottom, clear of the terrain and controls */
+@media (max-width: 767px)
+{
+    #info
+    {
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+
+        width: auto;
+        padding: 10px;
+
+        background: rgba(253, 243, 231, .92);
+    }
+
+    #info p
+    {
+        margin: 0;
+    }
+}
+
+/* phones on their side: keep the text readable where the terrain passes behind it */
+@media (max-height: 500px)
+{
+    #info
+    {
+        background: rgba(253, 243, 231, .92);
+    }
+}
+
 a
 {
     text-decoration: none;
