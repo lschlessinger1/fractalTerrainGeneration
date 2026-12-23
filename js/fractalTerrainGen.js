@@ -19,11 +19,12 @@ function init() {
 
     var SCREEN_WIDTH = window.innerWidth;
     var SCREEN_HEIGHT = window.innerHeight;
-    var aspect = SCREEN_WIDTH / SCREEN_HEIGHT;
 
-    camera = new THREE.PerspectiveCamera( 50, 0.5 * aspect, 1, 10000 );
+    camera = new THREE.PerspectiveCamera( 50, cameraAspect(), 1, 20000 );
     // Place camera on x axis
     camera.position.set(2048, 2048, 3000);
+    // on narrow (portrait) screens, step back until the terrain fits the width
+    camera.position.multiplyScalar(Math.max(1, 1.2 / (SCREEN_WIDTH / SCREEN_HEIGHT)));
     camera.up = new THREE.Vector3(0, 0, 1);
     camera.lookAt(new THREE.Vector3(0, 0, 0));   
 
@@ -53,6 +54,10 @@ function init() {
     window.addEventListener('resize', onWindowResize, false);
 }
 
+function cameraAspect() {
+    return 0.5 * window.innerWidth / window.innerHeight;
+}
+
 function animate() {
     requestAnimationFrame( animate );
     controls.update();
@@ -64,7 +69,7 @@ function render() {
 }
 
 function onWindowResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = cameraAspect();
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
 }
